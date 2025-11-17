@@ -1,0 +1,16 @@
+import express from "express";
+
+
+//Tipo jugador
+export interface Player  {
+    id: string;
+    name: string;
+}
+// tipo de sala
+export interface Room {
+    code: string;
+    players: Player[];
+}
+
+// "rooms" es nuestra base de datos temporal
+export const rooms: Room[] = [];
