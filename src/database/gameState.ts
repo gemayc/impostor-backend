@@ -4,6 +4,8 @@ export interface GameState {
   fakeWord: string;                // palabra del impostor
  impostorIds: string[];            // una lista de impostores // quién es el impostor
   votes: Record<string, string>;   // quién vota → a quién vota
+   eliminatedPlayerId?: string;   // jugador expulsado
+  winner?: "impostors" | "crewmates"; // ganador
 }
 
 export const gameStates: GameState[] = [];
