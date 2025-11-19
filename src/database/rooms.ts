@@ -5,6 +5,7 @@ import express from "express";
 export interface Player  {
     id: string;
     name: string;
+    role?: "normal" | "impostor";
 }
 // tipo de sala
 export interface Room {
