@@ -41,6 +41,12 @@ export function calculateResult(roomCode: string) {
   } else {
     gameState.winner = "impostors"; // impostores ganan
   }
+   gameState.history.push({
+  round: gameState.round,
+  eliminatedPlayerId,
+  winner: gameState.winner
+});
+
 
   // 6. Respuesta final
   return {

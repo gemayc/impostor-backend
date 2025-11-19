@@ -52,7 +52,9 @@ export function startGameService(room: Room, numImpostors: number = 1) {
     realWord,
     fakeWord,
     impostorIds: impostorPlayers.map(p => p.id),
-    votes: {}
+    votes: {},
+    round: 1,             // 👈 nueva propiedad
+    history: []           // 👈 historial vacío
   };
 
   // 9) Guardamos el estado en la lista global

@@ -4,9 +4,9 @@ import { startGameService } from "../services/roleServices.js";
 
 
 export function startGameController(req: Request, res: Response) {
-  const { code, numImpostors } = req.body;
+  const { roomCode, numImpostors } = req.body;
 
-  const room = findRoom(code);
+  const room = findRoom(roomCode);
   if (!room) {
     return res.status(404).json({ error: "Sala no encontrada" });
   }
