@@ -29,9 +29,8 @@ jobs:
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+          password: ${{ secrets.GHCR_TOKEN }}
 
-      # Convertir "feature/restructura" → "feature-restructura"
       - name: Sanitize branch name
         id: sanitize
         run: |
