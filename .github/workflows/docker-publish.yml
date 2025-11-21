@@ -5,12 +5,12 @@ on:
     branches:
       - main
       - develop
-      - feature/restructura
+      - feature/**
   workflow_dispatch:
 
 env:
   REGISTRY: ghcr.io
-  IMAGE_NAME: ${{ github.repository }}-server
+  IMAGE_NAME: tonysanchez64/impostor-backend-server
 
 jobs:
   build-and-push:
@@ -21,11 +21,9 @@ jobs:
       packages: write
 
     steps:
-      # 1. Descargar el repo
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      # 2. Logearse en GHCR
       - name: Log in to GHCR
         uses: docker/login-action@v3
         with:
@@ -33,12 +31,18 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      # 3. Construir y subir imagen
+      # Convertir "feature/restructura" → "feature-restructura"
+      - name: Sanitize branch name
+        id: sanitize
+        run: |
+          SAFE_REF="${GITHUB_REF_NAME//\//-}"
+          echo "SAFE_REF=$SAFE_REF" >> $GITHUB_ENV
+
       - name: Build & Push Docker image
         uses: docker/build-push-action@v5
         with:
           context: .
           push: true
           tags: |
-            ghcr.io/${{ github.repository }}:latest
-            ghcr.io/${{ github.repository }}-server:${{ github.ref_name }}
+            ghcr.io/${{ env.IMAGE_NAME }}:latest
+            ghcr.io/${{ env.IMAGE_NAME }}:${{ env.SAFE_REF }}
