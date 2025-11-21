@@ -131,4 +131,5 @@ function saveWords() {
   // Mismo sistema: escribir siempre en dist/data
   const filePath = path.join(__dirname, "..", "data", "words.json");
   fs.writeFileSync(filePath, JSON.stringify(wordData, null, 2));
+ 
 }
