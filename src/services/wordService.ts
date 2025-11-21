@@ -22,10 +22,24 @@ export function serviceGetWordsByCategory(category: string): string[] {
   return cat ? cat.words : [];
 }
 
-// 4. Obtener palabra aleatoria
+// 4. Obtener palabra aleatoria (de todas las categorías)
 export function serviceGetRandomWord(): string {
   const allWords = wordData.categories.flatMap(c => c.words);
   return allWords[Math.floor(Math.random() * allWords.length)];
+}
+
+// ✅ CORRECCIÓN: Se añade 'export' para resolver el error de compilación.
+export function serviceGetRandomWordByCategory(category: string): string | null { 
+  if (category === "todas") {
+    return serviceGetRandomWord();
+  }
+  
+  const words = serviceGetWordsByCategory(category);
+  if (words.length === 0) {
+    return null; 
+  }
+
+  return words[Math.floor(Math.random() * words.length)];
 }
 
 // 5. Añadir palabra nueva

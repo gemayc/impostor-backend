@@ -1,5 +1,5 @@
 import { Request,Response } from "express";
-import { getPlayerWord } from "../services/gameWordService";
+import { getPlayerWord } from "../services/gameWordService.js";
 
 
 export function createPlayerWordController(req: Request, res: Response) {
