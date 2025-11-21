@@ -20,6 +20,7 @@ COPY package*.json ./
 RUN npm install --only=production
 
 COPY --from=builder /app/dist ./dist
+COPY src/data ./dist/data
 
 EXPOSE 3000
 
