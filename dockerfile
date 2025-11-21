@@ -8,7 +8,7 @@ RUN npm install
 
 COPY . .
 
-RUN npm run build
+RUN npm run build  # ← genera dist/
 
 
 # --- Etapa 2: Ejecutar ---
@@ -19,10 +19,12 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm install --only=production
 
+# Copiar dist completo
 COPY --from=builder /app/dist ./dist
-COPY src/data ./dist/data
+
+# 🔥 COPIAR ARCHIVOS JSON DESDE EL BUILDER
+COPY --from=builder /app/src/data ./dist/data
 
 EXPOSE 3000
 
-
- CMD ["node", "dist/app.js"]
+CMD ["node", "dist/app.js"]
