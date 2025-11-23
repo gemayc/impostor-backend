@@ -13,9 +13,21 @@ export function generateRoomCode(): string {
 }
 
 // Crear sala
+// export function createRoomService(): Room {
+//   const code = generateRoomCode();
+//   const newRoom: Room = { code, players: [], hostId: undefined as any  };
+//   rooms.push(newRoom);
+//   return newRoom;
+// }
 export function createRoomService(): Room {
   const code = generateRoomCode();
-  const newRoom: Room = { code, players: [] };
+
+  const newRoom: Room = { 
+    code, 
+    players: [],
+    hostId: ""   // 👉 lo rellenamos al añadir el primer jugador
+  };
+
   rooms.push(newRoom);
   return newRoom;
 }
@@ -36,5 +48,8 @@ export function addPlayerToRoomService(code: string, name: string): Player | nul
   };
 
   room.players.push(newPlayer);
+  if (!room.hostId) {
+    room.hostId = newPlayer.id;
+  }
   return newPlayer;
 }
