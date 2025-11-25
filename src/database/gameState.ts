@@ -8,6 +8,7 @@ export interface GameState {
   winner?: "impostors" | "crewmates"; // ganador
   //rondas múltiples
   round: number;
+  startingPlayerId?: string; 
   history: {
     round: number;
     eliminatedPlayerId: string | null;
