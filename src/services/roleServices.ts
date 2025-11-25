@@ -70,15 +70,9 @@
 // }
 import { Room } from "../database/rooms";
 import { gameStates, GameState } from "../database/gameState";
-// ✅ CORRECCIÓN: Importa la función correcta (ya exportada en wordService.ts)
 import { serviceGetRandomWordByCategory } from "./wordService.js"; 
 
-/**
- * Inicia/Reinicia la partida:
- * - Elegir la palabra real basada en la categoría.
- * - Elegir impostores al azar (se vuelve a generar cada vez).
- * - Crea o ACTUALIZA el estado de la partida (gameState).
- */
+
 export function startGameService(room: Room, numImpostors: number = 1, category: string = "todas") {
 
   // LIMITACIÓN: No podemos tener más impostores que jugadores
@@ -110,6 +104,16 @@ export function startGameService(room: Room, numImpostors: number = 1, category:
   const impostorPlayers = impostorIndices.map(i => room.players[i]);
   const impostorIds = impostorPlayers.map(p => p.id);
 
+  //  Elegir jugador inicial (debe ser CIUDADANO, no impostor)
+  const citizenIds = room.players
+    .map(p => p.id)
+    .filter(id => !impostorIds.includes(id));
+
+    // Si por algún caso raro no hay ciudadanos, cogemos cualquiera
+  const startingPlayerId = citizenIds.length > 0
+    ? citizenIds[Math.floor(Math.random() * citizenIds.length)]
+    : room.players[0].id;
+
   // 5) BUSCAR O CREAR el estado de la partida
   let gameState = gameStates.find(gs => gs.roomCode === room.code);
 
@@ -122,6 +126,7 @@ export function startGameService(room: Room, numImpostors: number = 1, category:
     gameState.round = (gameState.round || 0) + 1; // Incrementamos la ronda
     gameState.eliminatedPlayerId = undefined;
     gameState.winner = undefined;
+    gameState.startingPlayerId = startingPlayerId; // Guardamos quién empieza
   } else {
     // ❌ CREAR: Si no existe, creamos uno nuevo y lo guardamos (Ronda 1)
     gameState = {
@@ -130,7 +135,8 @@ export function startGameService(room: Room, numImpostors: number = 1, category:
       fakeWord,
       impostorIds,
       votes: {},
-      round: 1,             
+      round: 1,    
+      startingPlayerId,         
       history: []           
     };
     gameStates.push(gameState); 
@@ -141,6 +147,7 @@ export function startGameService(room: Room, numImpostors: number = 1, category:
     roomCode: room.code,
     realWord,
     fakeWord,
-    impostorIds
+    impostorIds,
+    startingPlayerId //  Enviamos el ID al frontend
   };
 }
