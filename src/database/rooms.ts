@@ -11,6 +11,8 @@ export interface Player  {
 export interface Room {
     code: string;
     players: Player[];
+    hostId?: string;
+
 }
 
 // "rooms" es nuestra base de datos temporal
