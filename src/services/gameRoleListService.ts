@@ -1,5 +1,3 @@
-// src/services/gameRoleListService.ts
-
 import { gameStates } from "../database/gameState.js";
 import { rooms } from "../database/rooms.js";
 

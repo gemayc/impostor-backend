@@ -12,13 +12,6 @@ export function generateRoomCode(): string {
   return code;
 }
 
-// Crear sala
-// export function createRoomService(): Room {
-//   const code = generateRoomCode();
-//   const newRoom: Room = { code, players: [], hostId: undefined as any  };
-//   rooms.push(newRoom);
-//   return newRoom;
-// }
 export function createRoomService(): Room {
   const code = generateRoomCode();
 
